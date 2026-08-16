@@ -1,165 +1,32 @@
-# Mdlang — A Programming Language for Mathematics
 
-> Mdlang is an experimental programming language designed to express **mathematics directly as code**, not force mathematics into general-purpose programming syntax.
+**Mdlang v0.1.1 - Special Update**
 
----
+### 1. O(1) Dispatch Table Architecture (Replacing Classic If-Else Algorithms)
 
-##  Vision
+* **Eliminating If-Else:** Completely stripped out the long chains of nested `if-else` statements in the Backend during statement execution, drastically reducing execution overhead.
+* **Static Mapping Array:** Shifted to a static `std::array<StmtHandler, 6>`, mapping `StmtKind` directly to its corresponding handler function in a single $O(1)$ function lookup.
 
-Most programming languages are built for software engineering.
-Mdlang is built for **mathematical thinking**.
+### 2. Compile-Time Keyword Hashing
 
-We want a language where writing code feels closer to:
+* **FNV-1a Hashing:** Utilized the FNV-1a algorithm to evaluate hash codes for keywords (`func`, `if`, `while`, etc.) directly at compile time (`constexpr`).
+* **Ultra-Fast Token Recognition:** The Lexer now matches tokens using a single `switch-case` on hash values, bypassing costly runtime string matching.
 
-* writing equations
-* defining transformations
-* expressing structures
-* reasoning symbolically
+### 3. Binary Operator Matrix
 
-Instead of:
+* **32-Bit Packed Keys:** Replaced nested type-checking logic (e.g., "if left is Type A and right is Type B") by bit-shifting `[Left Type]`, `[Operator]`, and `[Right Type]` into a single `uint32_t` lookup key.
+* **O(1) Lookup:** All binary operations (`+`, `-`, `*`, `/`, `==`) are retrieved and dispatched instantly via `std::unordered_map` in constant time.
 
-* managing variables
-* mutating state
-* writing boilerplate loops
+### 4. Complete Elimination of RTTI (Run-Time Type Information)
 
-Mdlang explores what happens if a language is designed **for math first, programming second.**
+* **Static Casting:** Completely eliminated expensive `dynamic_cast` overhead from C++ runtime polymorphism, freeing up unnecessary CPU cycles and memory.
+* **Enum Identification:** Embedded explicit `StmtKind` and `ExprKind` fields into base structs, enabling fast, safe `static_cast` operations and paving the way for Zero-Copy Memory optimization.
 
----
+### 5. Feature & Syntax Upgrades
 
-##  Project Goals
+* **Multi-Variable Input:** The `input` command now officially supports reading multiple comma-separated variables in a single call (e.g., `input(a, b)`).
+* **Smart Type Casting:** Introduced `TypeConverter` to automatically detect a variable's declared type and parse terminal string input into its corresponding integer/float representation.
+* **Flexible String Concatenation:** Automatically coerces integers and floats into strings when performing addition (`+`) with string operands.
 
-Mdlang aims to become a lightweight platform for:
+### 6. Bug Fixes
 
-* Symbolic computation
-* Exact arithmetic (not float-by-default)
-* Algebraic transformations
-* Functional mathematical modeling
-* Clean expression trees
-* Research and education in language design
-
-This is **NOT** meant to compete with existing languages.
-This is a playground for exploring new ideas in mathematical computation.
-
----
-
-##  Design Philosophy
-
-Mdlang follows these principles:
-
-1. **Mathematics is immutable by nature**
-   → Prefer expressions over state mutation.
-
-2. **Symbolic before numeric**
-   → `x^2 + 2x + 1` should exist as structure, not just a number.
-
-3. **Minimal syntax, maximal meaning**
-   → Avoid ceremony. Prefer declarative constructs.
-
-4. **Expressions over statements**
-   → Everything should evaluate cleanly.
-
-5. **Language as a mathematical tool, not a scripting tool**
-
----
-
-##  Current State (v0.1)
-
-Mdlang currently includes:
-
-* Lexer
-* Parser
-* AST construction
-* Tree-walking interpreter
-* Basic numeric & string handling
-* Expression evaluation
-* `println` output
-
-This is an early foundation to experiment with semantics and structure.
-
----
-
-##  Roadmap
-
-We are actively exploring how Mdlang should evolve.
-
-### Core Language
-
-* [ ] Immutable bindings
-* [ ] First-class functions
-* [ ] Expression-only evaluation model
-* [ ] Pattern matching
-* [ ] Lazy evaluation options
-
-### Mathematical Features
-
-* [ ] Rational / exact number system
-* [ ] Symbolic algebra engine
-* [ ] Built-in summation / product constructs
-* [ ] Tensor-style expressions
-* [ ] Transformation rules (rewrite system)
-
-### Runtime / Architecture
-
-* [ ] Bytecode VM
-* [ ] Optimized evaluator for symbolic trees
-* [ ] Pluggable math backends
-
----
-
-##  Open Research Questions
-
-We intentionally leave many questions open:
-
-* Should Mdlang allow reassignment at all?
-* How should symbolic values coexist with computed ones?
-* What is the minimal core calculus?
-* How do we represent infinite series?
-* Should evaluation be strict, lazy, or hybrid?
-
-Contributors are encouraged to help shape these answers.
-
----
-
-## Contributing
-
-We welcome contributors interested in:
-
-* Programming language design
-* Compilers / interpreters
-* Symbolic computation
-* Functional programming theory
-* Mathematical structures
-
-This project is **design-driven**, not just implementation-driven.
-
-Before writing code, open a discussion or issue to explore the idea.
-
----
-
-##  Building
-
-```bash
-git clone https://github.com/Huynguyen-hngh/Mdlang-v0.1.0
-cd Mdlang-v0.1.0
-mkdir build && cd build
-cmake ..
-make
-```
-
----
-
-## Why Mdlang Exists
-
-Because mathematics deserves a language that understands it natively.
-
----
-
-##  Status
-
-Mdlang is experimental and unstable.
-Expect breaking changes as the design evolves.
-
----
-
-If you are curious about language design for mathematics,
-join the discussion — the language is still being invented.
+* **Standard Library Synchronization:** Added `<cstdint>` across all files so the C++ compiler recognizes fixed-width integer types (`uint8_t`, `uint32_t`, `uint64_t`), ensuring smooth compilation across all operating systems.
