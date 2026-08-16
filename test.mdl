@@ -1,0 +1,22 @@
+func main() {
+    println << "--- KHOI DONG MDLANG PERFORMANCE ENGINE ---" << linedone;
+    
+    integer a = 0;
+    integer b = 0;
+    string ten = "";
+
+    input(ten) << "Nhap ten cua ban: ";
+    input(a, b) << "Nhap 2 so nguyen de tinh toan: ";
+
+    println << "Chao " << ten << "! Ket qua phep tinh:" << linedone;
+    println << a << " + " << b << " = " << a + b << linedone;
+    println << a << " * " << b << " = " << a * b << linedone;
+
+    integer dem = a;
+    println << "Dem nguoc tu " << a << ":" << linedone;
+    
+    while (dem == 0) {
+        println << "Dang co the dem..." << linedone;
+        dem = dem - 1; 
+    }
+}
